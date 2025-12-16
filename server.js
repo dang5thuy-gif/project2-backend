@@ -8,7 +8,9 @@ db.serialize(() => {
   db.run(
     "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT)"
   );
+  db.run("INSERT INTO users (name) VALUES ('CI/CD Render OK')");
 });
+
 
 app.get("/api/users", (req, res) => {
   db.all("SELECT * FROM users", (err, rows) => {
